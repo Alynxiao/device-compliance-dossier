@@ -428,6 +428,8 @@ def need_check(rec):
     return (rec is None) or (not is_fresh(rec))
 
 def save_cache(d):
+    # 首次运行：分享包不带 data 文件夹，写缓存前必须先建，否则 open(...,'w') 报 FileNotFoundError
+    os.makedirs(os.path.dirname(CACHE), exist_ok=True)
     with open(CACHE, "w", encoding="utf-8") as f:
         for k in sorted(d):
             f.write(json.dumps(d[k], ensure_ascii=False) + "\n")
